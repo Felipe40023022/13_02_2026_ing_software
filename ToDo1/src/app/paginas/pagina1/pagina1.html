@@ -1,0 +1,25 @@
+<div class="container">
+  <h1>To Do List</h1>
+  
+  <!-- Input para ingresar la tarea -->
+  <input 
+    type="text" 
+    [(ngModel)]="nuevaTarea"
+    placeholder="Escribe el titulo de la tarea"
+    (keyup.enter)="agregarTarea()">
+  
+  <!-- Botón para agregar la tarea -->
+  <button (click)="agregarTarea()">Agregar</button>
+  
+  <!-- Lista donde aparecerán las tareas -->
+  <ul *ngIf="tareas.length > 0; else sinTareas">
+    <li *ngFor="let tarea of tareas; let i = index">
+      {{ tarea }}
+      <button (click)="eliminarTarea(i)" class="btn-delete">Eliminar</button>
+    </li>
+  </ul>
+  
+  <ng-template #sinTareas>
+    <p>No hay tareas aún. ¡Agrega una!</p>
+  </ng-template>
+</div>
