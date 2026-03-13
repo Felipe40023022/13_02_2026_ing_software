@@ -1,0 +1,22 @@
+<section class="pokemon-page">
+  <h1>Generación 1 - Pokédex</h1>
+
+  <div class="controls">
+    <label>
+      Filtrar por nombre:
+      <input type="text" [formControl]="filter" placeholder="Ej. pikachu" />
+    </label>
+  </div>
+
+  <div class="list-container" *ngIf="pokemons$ | async as pokemons; else loading">
+    <p *ngIf="pokemons.length === 0" class="empty">No se encontraron resultados.</p>
+
+    <ul class="pokemon-list">
+      <li *ngFor="let pokemon of pokemons">{{ pokemon.name | titlecase }}</li>
+    </ul>
+  </div>
+
+  <ng-template #loading>
+    <p>Cargando pokémon...</p>
+  </ng-template>
+</section>

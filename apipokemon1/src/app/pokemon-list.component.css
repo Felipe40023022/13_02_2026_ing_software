@@ -1,0 +1,40 @@
+.pokemon-page {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.controls {
+  margin-bottom: 1rem;
+}
+
+.controls input {
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 1rem;
+  margin-top: 0.25rem;
+  box-sizing: border-box;
+}
+
+.pokemon-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.5rem;
+}
+
+.pokemon-list li {
+  padding: 0.6rem;
+  background: #f8f8f8;
+  border-radius: 0.4rem;
+  text-transform: capitalize;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.empty {
+  margin: 1rem 0;
+  color: #555;
+}

@@ -1,0 +1,116 @@
+nav {
+  color: white;
+  padding: 10px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  border-bottom: 4px solid #33333300;
+  .pokemon-logo:hover {
+  transform: scale(1.05);
+}
+}
+/* Contenedor de la lista (asumiendo que quieres un grid) */
+/* Nota: Te recomiendo envolver tu *ngFor en un div padre con la clase .pokedex-grid */
+.pokedex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  justify-items: center;
+}
+
+/* Estilo de cada tarjeta de Pokémon */
+.pokemon-card {
+  background: #fdfdfd;
+  border: 4px solid #333;
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 5px 5px 0px #888;
+  transition: transform 0.2s ease;
+  width: 100%;
+  max-width: 180px;
+}
+
+.pokemon-card:hover {
+  transform: translateY(-5px);
+  background-color: #f0f0f0;
+}
+
+/* Nombre del Pokémon */
+.pokemon-card h2 {
+  font-size: 1.1rem;
+  color: #333;
+  margin-top: 10px;
+  border-bottom: 2px solid #f60101;
+  padding-bottom: 5px;
+}
+
+/* Imagen del Pokémon */
+.pokemon-card img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  filter: drop-shadow(2px 2px 2px #ccc);
+}
+
+/* 1. El contenedor del Grid */
+.pokedex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  perspective: 1000px; /* Importante para el efecto 3D */
+}
+
+/* 2. La base de la tarjeta */
+.pokemon-card {
+  width: 200px;
+  height: 300px;
+  cursor: pointer;
+  background-color: transparent;
+}
+
+/* 3. El contenedor interno que REALMENTE gira */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d; /* Permite que las caras vivan en 3D */
+  border: 4px solid #333;
+  border-radius: 15px;
+}
+
+/* 4. LA MAGIA: Cuando la clase .is-flipped está presente, rotamos 180 grados */
+.pokemon-card.is-flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* 5. Configuración de las caras */
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden; /* Oculta la espalda mientras gira */
+  backface-visibility: hidden;
+  border-radius: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+/* Cara Frontal */
+.card-front {
+  background-color: #fdfdfd;
+}
+
+/* Cara Trasera (ya empieza rotada para que al girar se vea bien) */
+.card-back {
+  background-color: rgba(205, 208, 205, 0.897);
+  color: rgb(0, 0, 0);
+  transform: rotateY(180deg);
+}

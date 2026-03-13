@@ -1,0 +1,23 @@
+<h1>hola mundo!!</h1>
+<app-pagina1></app-pagina1>
+
+<div class="cards-container">
+  <button class="load-btn" (click)="cargarPersonajes()">Cargar personajes</button>
+
+  <div class="cards" *ngIf="personajes?.results?.length; else loading">
+    <div class="card" *ngFor="let personaje of personajes.results">
+      <img [src]="personaje.image" [alt]="personaje.name" />
+      <div class="card-body">
+        <h2>{{ personaje.name }}</h2>
+        <p class="meta">{{ personaje.species }} · {{ personaje.status }}</p>
+        <p class="meta">{{ personaje.gender }} · {{ personaje.origin?.name }}</p>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #loading>
+    <p class="loading">Cargando personajes…</p>
+  </ng-template>
+</div>
+
+<router-outlet />
